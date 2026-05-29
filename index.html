@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workplace Office Supplies Request</title>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --primary-hover: #1e40af;
+            --secondary-color: #10b981;
+            --secondary-hover: #059669;
+            --danger-color: #ef4444;
+            --danger-hover: #dc2626;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Header & Logo Styling */
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 25px;
+            margin-bottom: 30px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .system-logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #475569, #1e293b);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .title-area h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0;
+        }
+
+        .title-area p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 5px 0 0 0;
+        }
+
+        /* Instruction Box */
+        .instruction {
+            background-color: #f1f5f9;
+            border-left: 4px solid #475569;
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+            color: #334155;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        /* Textarea Input */
+        textarea {
+            width: 100%;
+            height: 160px;
+            padding: 15px;
+            box-sizing: border-box;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            resize: vertical;
+            background-color: #fafafa;
+            transition: border 0.2s, box-shadow 0.2s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #475569;
+            box-shadow: 0 0 0 3px rgba(71, 85, 105, 0.15);
+            background-color: #fff;
+        }
+
+        /* Buttons Group */
+        .btn-group {
+            margin: 25px 0;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background-color: #334155;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1e293b;
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: var(--danger-hover);
+        }
+
+        .btn-success {
+            background-color: #10b981;
+            color: white;
+            margin-left: auto; /* Push export button to the far right */
+        }
+
+        .btn-success:hover {
+            background-color: #059669;
+        }
+
+        /* Previews and Tables */
+        h2 {
+            color: var(--text-main);
+            margin-top: 40px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: var(--text-main);
+            font-weight: 600;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: #f8fafc;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-container">
+        <div class="logo-area">
+            <div class="system-logo">
+                <i data-lucide="printer" style="width: 28px; height: 28px;"></i>
+            </div>
+            <div class="title-area">
+                <h1>Workplace Office Supplies Request</h1>
+                <p>System Engine • Professional Excel Formatting Enabled</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="instruction">
+        <i data-lucide="info" style="width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px;"></i>
+        <div>
+            <strong>Directions:</strong> Paste your columns from Excel (<code>CAMPAIGNS</code>, <code>DOC CLASS</code>, <code>ITEM NAME</code>, <code>QTY</code>, <code>UNIT</code>). The exported spreadsheet will feature formatted bold gray headers.
+        </div>
+    </div>
+
+    <textarea id="rawData" placeholder="Paste data here...&#10;Example:&#10;Campaign Alpha&#109;Doc-A&#109;A4 Bond Paper&#109;15&#109;Box&#10;Campaign Beta&#109;Doc-B&#109;A4 Bond Paper&#109;8&#109;Box&#10;Campaign Gamma&#109;Doc-C&#109;A4 Bond Paper&#109;5&#109;Pack"></textarea>
+    
+    <div class="btn-group">
+        <button class="btn-primary" onclick="processData()">
+            <i data-lucide="refresh-cw" style="width: 18px; height: 18px;"></i> Process Data
+        </button>
+        <button class="btn-danger" onclick="clearAll()">
+            <i data-lucide="trash-2" style="width: 18px; height: 18px;"></i> Clear Data
+        </button>
+        <button class="btn-success" onclick="exportStyledExcel()" id="exportBtn" style="display:none;">
+            <i data-lucide="download" style="width: 18px; height: 18px;"></i> Export Styled Excel
+        </button>
+    </div>
+
+    <div id="previewSection" style="display:none;">
+        <h2><i data-lucide="file-text" style="width: 20px; height: 20px; color: #10b981;"></i> Summary View Preview</h2>
+        <div class="table-container">
+            <table id="summaryTable">
+                <thead>
+                    <tr>
+                        <th>ITEM NAME</th>
+                        <th>QTY</th>
+                        <th>SOLD BY</th>
+                        <th>UNIT PRICE</th>
+                        <th>TOTAL</th>
+                        <th>REMARKS</th>
+                    </tr>
+                </thead>
+                <tbody id="summaryBody"></tbody>
+            </table>
+        </div>
+
+        <h2><i data-lucide="layers" style="width: 20px; height: 20px; color: #475569;"></i> Structural Breakdown Preview (Raw Data)</h2>
+        <div class="table-container">
+            <table id="breakdownTable">
+                <thead>
+                    <tr>
+                        <th>CAMPAIGNS</th>
+                        <th>DOC CLASS</th>
+                        <th>ITEM NAME</th>
+                        <th>QTY</th>
+                        <th>UNIT</th>
+                    </tr>
+                </thead>
+                <tbody id="breakdownBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    let processedBreakdown = [];
+    let processedSummary = [];
+
+    function getFormattedDate() {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        let mm = today.getMonth() + 1; 
+        let dd = today.getDate();
+        if (dd < 10) dd = '0' + dd;
+        if (mm < 10) mm = '0' + mm;
+        return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function processData() {
+        const rawText = document.getElementById('rawData').value.trim();
+        if (!rawText) {
+            alert("Please paste data rows to continue.");
+            return;
+        }
+
+        const lines = rawText.split('\n');
+        processedBreakdown = [];
+        const summaryMap = {};
+
+        let startRow = 0;
+        if (lines[0].toUpperCase().includes("ITEM NAME") || lines[0].toUpperCase().includes("CAMPAIGN")) {
+            startRow = 1; 
+        }
+
+        for (let i = startRow; i < lines.length; i++) {
+            if (!lines[i].trim()) continue;
+            
+            const columns = lines[i].split('\t');
+            const campaign = columns[0] ? columns[0].trim() : '';
+            const docClass = columns[1] ? columns[1].trim() : '';
+            const itemName = columns[2] ? columns[2].trim() : '';
+            const qty = columns[3] ? parseInt(columns[3].trim(), 10) || 0 : 0;
+            const unit = columns[4] ? columns[4].trim() : '';
+
+            if (!itemName) continue;
+
+            processedBreakdown.push({
+                "CAMPAIGNS": campaign,
+                "DOC CLASS": docClass,
+                "ITEM NAME": itemName,
+                "QTY": qty,
+                "UNIT": unit
+            });
+
+            const groupKey = `${itemName.toLowerCase()}|||${unit.toLowerCase()}`;
+
+            if (summaryMap[groupKey]) {
+                summaryMap[groupKey].QTY += qty;
+            } else {
+                summaryMap[groupKey] = {
+                    "ITEM NAME": itemName,
+                    "QTY": qty,
+                    "UNIT": unit
+                };
+            }
+        }
+
+        processedSummary = Object.values(summaryMap).map(item => {
+            return {
+                "ITEM NAME": item["ITEM NAME"],
+                "QTY": item["QTY"],
+                "SOLD BY": item["UNIT"], 
+                "UNIT PRICE": "",        
+                "TOTAL": "",
+                "REMARKS": ""
+            };
+        });
+
+        renderTable('breakdownBody', processedBreakdown, ["CAMPAIGNS", "DOC CLASS", "ITEM NAME", "QTY", "UNIT"]);
+        renderTable('summaryBody', processedSummary, ["ITEM NAME", "QTY", "SOLD BY", "UNIT PRICE", "TOTAL", "REMARKS"]);
+
+        document.getElementById('previewSection').style.display = 'block';
+        document.getElementById('exportBtn').style.display = 'inline-flex';
+    }
+
+    function renderTable(tableBodyId, data, keys) {
+        const tbody = document.getElementById(tableBodyId);
+        tbody.innerHTML = "";
+
+        data.forEach(row => {
+            const tr = document.createElement('tr');
+            keys.forEach(key => {
+                const td = document.createElement('td');
+                td.textContent = row[key];
+                tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+        });
+    }
+
+    // New clear function added here
+    function clearAll() {
+        document.getElementById('rawData').value = ""; // Empty textarea
+        document.getElementById('summaryBody').innerHTML = ""; // Clear table elements
+        document.getElementById('breakdownBody').innerHTML = "";
+        
+        // Reset local arrays
+        processedBreakdown = [];
+        processedSummary = [];
+        
+        // Hide layouts
+        document.getElementById('previewSection').style.display = 'none';
+        document.getElementById('exportBtn').style.display = 'none';
+    }
+
+    function createStyledWorksheet(headers, data, keys) {
+        const ws = {};
+        
+        const headerStyle = {
+            font: { name: "Segoe UI", size: 11, bold: true, color: { rgb: "FFFFFF" } },
+            fill: { fgColor: { rgb: "475569" } }, 
+            alignment: { horizontal: "center", vertical: "center" },
+            border: {
+                top: { style: "thin", color: { rgb: "334155" } },
+                bottom: { style: "medium", color: { rgb: "1e293b" } },
+                left: { style: "thin", color: { rgb: "334155" } },
+                right: { style: "thin", color: { rgb: "334155" } }
+            }
+        };
+
+        const dataStyle = {
+            font: { name: "Segoe UI", size: 10 },
+            alignment: { vertical: "center" },
+            border: {
+                top: { style: "thin", color: { rgb: "E2E8F0" } },
+                bottom: { style: "thin", color: { rgb: "E2E8F0" } },
+                left: { style: "thin", color: { rgb: "E2E8F0" } },
+                right: { style: "thin", color: { rgb: "E2E8F0" } }
+            }
+        };
+
+        headers.forEach((headerText, colIndex) => {
+            const cellRef = XLSX.utils.encode_cell({ r: 0, c: colIndex });
+            ws[cellRef] = { v: headerText, t: 's', s: headerStyle };
+        });
+
+        data.forEach((rowData, rowIndex) => {
+            const r = rowIndex + 1;
+            keys.forEach((key, colIndex) => {
+                const cellRef = XLSX.utils.encode_cell({ r: r, c: colIndex });
+                const val = rowData[key];
+                
+                const cellObj = { v: val, s: JSON.parse(JSON.stringify(dataStyle)) };
+                
+                if (typeof val === 'number') {
+                    cellObj.t = 'n';
+                    cellObj.s.alignment.horizontal = "right"; 
+                } else {
+                    cellObj.t = 's';
+                    cellObj.s.alignment.horizontal = "left";  
+                }
+
+                if (key === 'UNIT' || key === 'SOLD BY' || key === 'DOC CLASS') {
+                    cellObj.s.alignment.horizontal = "center";
+                }
+
+                ws[cellRef] = cellObj;
+            });
+        });
+
+        const maxRow = data.length;
+        const maxCol = headers.length - 1;
+        ws['!ref'] = XLSX.utils.encode_range({ r: 0, c: 0 }, { r: maxRow, c: maxCol });
+
+        const colWidths = [];
+        headers.forEach((h, colIndex) => {
+            let maxLen = h.length;
+            data.forEach(row => {
+                const valStr = row[keys[colIndex]] ? row[keys[colIndex]].toString() : '';
+                if (valStr.length > maxLen) maxLen = valStr.length;
+            });
+            colWidths.push({ wch: maxLen + 5 }); 
+        });
+        ws['!cols'] = colWidths;
+        ws['!views'] = [{ state: "frozen", ySplit: 1 }];
+
+        return ws;
+    }
+
+    function exportStyledExcel() {
+        if (processedBreakdown.length === 0 || processedSummary.length === 0) return;
+
+        const defaultFileName = `Office Supplies ${getFormattedDate()}`;
+        let fileName = prompt("Enter a filename for your formatted Excel report:", defaultFileName);
+        
+        if (fileName === null) return; 
+        if (fileName.trim() === "") fileName = defaultFileName;
+
+        const wb = XLSX.utils.book_new();
+
+        const summaryHeaders = ["ITEM NAME", "QTY", "SOLD BY", "UNIT PRICE", "TOTAL", "REMARKS"];
+        const summaryKeys = ["ITEM NAME", "QTY", "SOLD BY", "UNIT PRICE", "TOTAL", "REMARKS"];
+        const wsSummary = createStyledWorksheet(summaryHeaders, processedSummary, summaryKeys);
+        XLSX.utils.book_append_sheet(wb, wsSummary, "Summary");
+
+        const breakdownHeaders = ["CAMPAIGNS", "DOC CLASS", "ITEM NAME", "QTY", "UNIT"];
+        const breakdownKeys = ["CAMPAIGNS", "DOC CLASS", "ITEM NAME", "QTY", "UNIT"];
+        const wsBreakdown = createStyledWorksheet(breakdownHeaders, processedBreakdown, breakdownKeys);
+        XLSX.utils.book_append_sheet(wb, wsBreakdown, "Request Breakdown");
+
+        XLSX.writeFile(wb, `${fileName}.xlsx`);
+    }
+</script>
+
+</body>
+</html>
